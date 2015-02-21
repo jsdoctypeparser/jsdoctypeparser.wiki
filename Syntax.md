@@ -1,8 +1,6 @@
-```
 typeExpr = ( typeName / memberType / parenthesisTypeExpr / unionTypeExpr / variadicTypeExpr / recordTypeExpr / optionalTypeExpr / nullableTypeExpr / notNullableTypeExpr / moduleType / genericTypeExpr / functionTypeExpr )
 
-typeName = 1*typeNameChar
-typeNameChar = ( ALPHA / DIGIT / "_" )
+typeName = 1*( ALPHA / DIGIT / "_" )
 
 memberType = memberType "." typeName
 
@@ -16,6 +14,11 @@ recordTypeExpr = "{" recordKeyExpr ":" typeExpr "}"
 recordKeyExpr = ( quotedRecordKey / bareRecordKey )
 quotedRecordKey = DQUOTE *( ALPHA / DIGIT / "_" / " " / "." / "-" ) DQUOTE
 bareRecordKey = 1*( ALPHA / DIGIT / "_" )
+
+genericTypeExpr = ( genericTypeExprClosureFlavored / genericTypeExprEcmaFlavored / genericTypeExprJsdocFlavored )
+genericTypeExprClosureFlavored = typeExpr "<" typeExpr ">"
+genericTypeExprEcmaFlavored = typeExpr ".<" typeExpr ">"
+genericTypeExprJsdocFlavored = typeExpr "[]"
 
 optionalTypeExpr = ( optionalTypeExprJsdocFlavored / optionalTypeExprClosureFlavored / optionalTypeExprClosureFlavoredDeprecated )
 optionalTypeExprClosureFlavored = typeExpr "="
@@ -36,15 +39,9 @@ modulePrefix = "module"
 unambigousFilePathChar = ( ALPHA / DIGIT / "_" / "-" / "~" / "/" / ":")
 ambigousFilePathChar = ( unambigousFilePathChar / "."  / SP / "(" / ")" / "<" / ">" / "[" / "]" / "{" / "}" )
 
-genericTypeExpr = ( genericTypeExprClosureFlavored / genericTypeExprEcmaFlavored / genericTypeExprJsdocFlavored )
-genericTypeExprClosureFlavored = typeExpr "<" typeExpr ">"
-genericTypeExprEcmaFlavored = typeExpr ".<" typeExpr ">"
-genericTypeExprJsdocFlavored = typeExpr "[]"
-
 functionTypeExpr = "function("  [ paramPart ] ")" [ returnedTypeExpr ]
 returnedTypeExpr = ":" typeExpr
 paramPart = ( typeExpr / contextTypeExpr / constructionTypeExpr ) *[ "," typeExpr ] [ variadicParamTypeExpr ]
 contextTypeExpr = "this:"
 constructionTypeExpr = "new:"
 variadicParamTypeExpr = "..." typeExpr
-```
