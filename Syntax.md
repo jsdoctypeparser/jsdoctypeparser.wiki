@@ -1,3 +1,4 @@
+```abnf
 typeExpr = ( typeName / memberType / parenthesisTypeExpr / unionTypeExpr / variadicTypeExpr / recordTypeExpr / optionalTypeExpr / nullableTypeExpr / notNullableTypeExpr / moduleType / genericTypeExpr / functionTypeExpr )
 
 typeName = 1*( ALPHA / DIGIT / "_" )
@@ -45,3 +46,4 @@ paramPart = ( typeExpr / contextTypeExpr / constructionTypeExpr ) *[ "," typeExp
 contextTypeExpr = "this:"
 constructionTypeExpr = "new:"
 variadicParamTypeExpr = "..." typeExpr
+```
